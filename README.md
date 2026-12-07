@@ -2,6 +2,8 @@
 
 **Your phone has a battery. So does your home.**
 
+**Live demo: https://bugeon151.github.io/ember/** (works offline after the first visit)
+
 When a winter storm cuts the power, the heat stored in your walls starts draining. EMBER learns how fast *your* home loses it from a few thermometer readings and tells you how long you have before it gets unsafe, with an honest range instead of a guess.
 
 ![EMBER replaying Winter Storm Uri in Austin, TX](docs/screenshot.png)
