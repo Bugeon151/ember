@@ -1,0 +1,24 @@
+{
+  "name": "ember",
+  "version": "1.0.0",
+  "description": "EMBER: a warmth battery for your home when winter storms cut the power",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vitest": "^2.1.9",
+    "vite-plugin-pwa": "^0.21.2"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1"
+  },
+  "private": true,
+  "type": "module"
+}
