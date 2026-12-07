@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EMBER — your home's warmth battery</title>
+  <meta name="description" content="When the power goes out in winter, EMBER tells you how long your home stays safe — and shows its math." />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" />
+  <meta name="theme-color" content="#1B2733" />
+    <script type="module" crossorigin src="./assets/index-BTB08FwO.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C_dJyWPy.css">
+  <script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
+<body>
+  <header class="top">
+    <span class="mark">EMBER</span>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#responders" id="nav-resp">For responders</a>
+      <button id="units" class="ghost" aria-label="Switch units">°F</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Your phone has a battery. So does your home.</h1>
+      <p>When a winter storm cuts the power, the heat stored in your walls starts draining. EMBER learns how fast your home loses it and tells you how long you have before it gets unsafe.</p>
+    </section>
+
+    <section class="setup" aria-label="Scenario">
+      <fieldset>
+        <legend>Storm</legend>
+        <div class="chips" id="scenarios"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Home</legend>
+        <div class="chips" id="houses"></div>
+        <p class="hint" id="house-note"></p>
+      </fieldset>
+      <div class="go">
+        <button id="cut" class="primary">Cut the power</button>
+        <span class="hint" id="charger-hint"></span>
+      </div>
+    </section>
+
+    <section class="instrument" id="instrument" aria-live="polite">
+      <div class="gauge">
+        <div class="glow" aria-hidden="true"></div>
+        <svg id="battery" viewBox="0 0 120 220" role="img" aria-label="Warmth battery"></svg>
+        <div class="level"><span id="pct">100</span><small>%</small></div>
+        <p class="sub" id="now-temp">Waiting for the power to go out</p>
+      </div>
+      <div class="readout">
+        <p class="clock" id="clock"></p>
+        <ul class="tiers" id="tiers"></ul>
+        <p class="alert" id="pipe" hidden></p>
+        <p class="alert" id="co" hidden>Never heat with a generator, grill, camp stove or gas oven indoors. Carbon monoxide has no smell and caused 19 of the 246 deaths in Texas in 2021.</p>
+        <p class="warn" id="mismatch" hidden>These readings don't fit a cooling home. Check the thermometer is away from heaters, windows and people.</p>
+      </div>
+    </section>
+
+    <section class="plot" aria-label="Temperature chart">
+      <div id="chart"></div>
+      <div class="controls" id="controls" hidden>
+        <button id="pause" class="ghost">Pause</button>
+        <label>Speed
+          <select id="speed"><option value="0.5">30 min per second</option><option value="1" selected>1 h per second</option><option value="4">4 h per second</option></select>
+        </label>
+        <label class="check"><input type="checkbox" id="reveal" /> Show the real temperature of the simulated home</label>
+        <button id="reset" class="ghost">Start over</button>
+      </div>
+      <form class="readings" id="reading-form" hidden>
+        <label>Thermometer reading <input id="reading" type="number" step="0.1" inputmode="decimal" required /> <span class="u">°C</span></label>
+        <button class="primary small">Add reading</button>
+        <label>Check a time <input id="at-time" type="time" /></label>
+        <output id="at-out" class="hint"></output>
+        <button type="button" id="end-live" class="ghost">Power is back</button>
+        <span class="hint">Any thermometer works. One reading every 15–30 minutes is plenty.</span>
+      </form>
+      <p class="verdict" id="verdict" hidden></p>
+    </section>
+
+    <section class="responders" id="responders"></section>
+
+    <section class="how" id="how">
+      <h2>How EMBER knows</h2>
+      <div class="cols">
+        <div>
+          <p>A home cools like a battery drains: fast when it is far warmer than outside, slower as the gap closes. EMBER models two parts of your home, the air and the heavy stuff that stores heat (walls, floors, furniture).</p>
+          <p class="eq">mass: dM/dt = (T<sub>out</sub> − M) / τ<br />air: T = (1 − κ)·M + κ·T<sub>out</sub> + D·e<sup>−t/τ<sub>f</sub></sup></p>
+          <p>Every reading updates the odds of about 34,000 possible homes (different τ, κ, τ<sub>f</sub> and thermometer noise). The shaded band holds 80% of 400 simulated futures. No number on this page comes from a language model.</p>
+          <p id="live-params" class="params"></p>
+        </div>
+        <div>
+          <p><strong>Tested before shipping.</strong> On 240 simulated two-part homes, the band contained the true time to danger 84% of the time, and its early edge came before the real danger 90% of the time. Replaying the real Texas 2021 and Buffalo 2022 weather on 80 more homes: 86% and 90%.</p>
+          <p><strong>The warmth battery</strong> is the heat stored above 12 °C, compared with when the power went out. Thresholds come from the WHO and the UK Cold Weather Plan. Evidence for exact thresholds is limited, and older people and anyone with heart or lung conditions should act earlier.</p>
+          <p><strong>Outage detection</strong> works like the GridWatch research project: a device that stops charging in the middle of the night usually means the power is out.</p>
+        </div>
+      </div>
+      <h3>Sources</h3>
+      <ol class="sources" id="sources"></ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>EMBER gives estimates, not medical advice. If anyone feels very cold, confused or drowsy, get to a warming center or call emergency services.</p>
+  </footer>
+</body>
+</html>
